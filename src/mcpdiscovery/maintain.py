@@ -1,4 +1,4 @@
-from scrape import DB_PATH, HEADER
+from .scrape import DB_PATH, HEADER
 import requests
 import sqlite3
 

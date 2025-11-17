@@ -21,9 +21,9 @@ from langchain.schema import Document
 from langchain_community.vectorstores import FAISS
 from langchain_openai import OpenAIEmbeddings
 
-from scrape import INDEX_DIR, DB_PATH, HEADER
+from .scrape import INDEX_DIR, DB_PATH, HEADER, PROJECT_ROOT
 
-DOCS_DIR = Path(__file__).parent / "docs"
+DOCS_DIR = PROJECT_ROOT / "docs"
 
 # If openai api key not present, run load_dotenv
 if not os.environ.get("OPENAI_API_KEY"):

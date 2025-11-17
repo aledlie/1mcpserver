@@ -2,7 +2,22 @@
 name = "MCPDiscovery"
 version = "0.2.0"
 description = "MCP server that discovers MCP servers"
+readme = "README.md"
 requires-python = ">=3.10"
+license = {file = "LICENSE"}
+authors = [
+    {name = "Particle Future"}
+]
+keywords = ["mcp", "model-context-protocol", "server", "discovery"]
+classifiers = [
+    "Development Status :: 4 - Beta",
+    "Intended Audience :: Developers",
+    "Programming Language :: Python :: 3",
+    "Programming Language :: Python :: 3.10",
+    "Programming Language :: Python :: 3.11",
+    "Programming Language :: Python :: 3.12",
+    "Programming Language :: Python :: 3.13",
+]
 dependencies = [
     "asyncio>=3.4.3",
     "faiss-cpu>=1.11.0",
@@ -15,3 +30,15 @@ dependencies = [
     "pygithub>=2.6.1",
     "requests>=2.32.4",
 ]
+
+[project.urls]
+Homepage = "https://github.com/particlefuture/1mcpserver"
+Repository = "https://github.com/particlefuture/1mcpserver.git"
+Issues = "https://github.com/particlefuture/1mcpserver/issues"
+
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+[tool.hatch.build.targets.wheel]
+packages = ["src/mcpdiscovery"]

@@ -1,30 +1,34 @@
-import requests
-import re
 import os
+import pathlib
+import re
 import sqlite3
 from typing import List
 
 from dotenv import load_dotenv
-
 from langchain.schema import Document
 from langchain_openai import OpenAIEmbeddings
 from langchain_community.vectorstores import FAISS
+import requests
 
 load_dotenv()
 GH_TOKEN = os.getenv("GITHUB_TOKEN")
 
+# Get the project root (two levels up from this file)
+PROJECT_ROOT = pathlib.Path(__file__).parent.parent.parent
+
 # Constants
 HEADER = {
-    "Authorization": f"Bearer {GH_TOKEN}",  # use “token” scheme for PAT
+    "Authorization": f"Bearer {GH_TOKEN}",  # use "token" scheme for PAT
     "User-Agent": (
         "Mozilla/5.0 (Windows NT 10.0; Win64; x64) "
         "AppleWebKit/537.36 (KHTML, like Gecko) "
         "Chrome/58.0.3029.110 Safari/537.3"
     )
 }
-DB_PATH = 'db/server_list.db'
-TXT_PATH = 'db/mcp_servers.txt'
-INDEX_DIR = "db/faiss_index"
+
+DB_PATH = str(PROJECT_ROOT / 'db' / 'server_list.db')
+TXT_PATH = str(PROJECT_ROOT / 'db' / 'mcp_servers.txt')
+INDEX_DIR = str(PROJECT_ROOT / 'db' / 'faiss_index')
 
 # Scraping functions
 
