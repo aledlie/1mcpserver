@@ -29,6 +29,7 @@ dependencies = [
     "langchain-openai>=0.3.27",
     "pygithub>=2.6.1",
     "requests>=2.32.4",
+    "sentry-sdk>=2.0.0",
 ]
 
 [project.urls]

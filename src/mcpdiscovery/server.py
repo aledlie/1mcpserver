@@ -9,7 +9,19 @@ from typing import Tuple, Optional
 import os
 from pathlib import Path
 
+import sentry_sdk
 from fastmcp import FastMCP
+
+
+def init_sentry() -> None:
+    """Initialize Sentry error tracking."""
+    dsn = os.getenv("SENTRY_DSN")
+    if not dsn:
+        return
+    sentry_sdk.init(
+        dsn=dsn,
+        environment=os.getenv("SENTRY_ENVIRONMENT", "development"),
+    )
 from fastapi.responses import FileResponse, PlainTextResponse
 from starlette.requests import Request
 import requests
@@ -533,6 +545,8 @@ def fetch_readme(github_url: str) -> str:
 if __name__ == "__main__":
     import argparse
 
+    init_sentry()
+
     parser = argparse.ArgumentParser(description="Run MCP Server Discovery")
     parser.add_argument(
         "--local",
@@ -541,19 +555,23 @@ if __name__ == "__main__":
     )
     args = parser.parse_args()
 
-    if args.local:
-        # ---- Standard I/O server BLOCK ----
-        asyncio.run(
-            mcp.run_async(
-                transport="stdio",
+    try:
+        if args.local:
+            # ---- Standard I/O server BLOCK ----
+            asyncio.run(
+                mcp.run_async(
+                    transport="stdio",
+                )
             )
-        )
-    else:
-        # ---- Streamable HTTP server BLOCK ----
-        asyncio.run(
-            mcp.run_async(
-                transport="streamable-http",
-                host="0.0.0.0",
-                port=int(os.getenv("PORT", 8080)),
+        else:
+            # ---- Streamable HTTP server BLOCK ----
+            asyncio.run(
+                mcp.run_async(
+                    transport="streamable-http",
+                    host="0.0.0.0",
+                    port=int(os.getenv("PORT", 8080)),
+                )
             )
-        )
+    except Exception as e:
+        sentry_sdk.capture_exception(e)
+        raise
